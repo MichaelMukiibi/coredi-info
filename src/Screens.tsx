@@ -11,7 +11,7 @@ interface Screen {
   alt: string;
 }
 
-// In the order a school meets them, from the question paper to one learner's result.
+// The first slide pairs two screens. The rest follow the order a school meets them.
 const screens: Screen[] = [
   {
     file: 'question-paper',
@@ -32,15 +32,10 @@ const screens: Screen[] = [
     alt: 'The phone app matching learner code 001213 on a sheet to a name on the class list.',
   },
   {
-    file: 'teacher-review',
+    file: 'class-results',
     phone: true,
-    caption: 'Accept the suggested mark, or change it.',
-    alt: "An answer sheet with a suggested mark of 8 out of 10 and a space for the teacher's mark.",
-  },
-  {
-    file: 'class-report',
-    caption: 'See how the whole class did, and where to look first.',
-    alt: 'A class report with a 68% average, the spread of scores, and the lowest question and topic.',
+    caption: 'See every result in the phone app.',
+    alt: 'The phone app listing learners with their marks, under a class average of 60.3%.',
   },
   {
     file: 'question-analysis',
@@ -97,6 +92,23 @@ export function Screens() {
   return (
     <div className="screens" role="group" aria-label="Screens from COREdi Education">
       <ul className="reel" ref={reel} onScroll={measure} tabIndex={0}>
+        <li className="pair">
+          <div>
+            <img
+              src="/img/class-report.webp"
+              width="1600"
+              height="1103"
+              alt="A class report with a 68% average, the spread of scores, and the lowest question and topic."
+            />
+            <img
+              src="/img/teacher-review.webp"
+              width="600"
+              height="1298"
+              alt="The phone app showing an answer sheet, a suggested mark of 8 out of 10, and a space for the teacher's mark."
+            />
+          </div>
+          <p>Accept or change each suggested mark, then see how the whole class did.</p>
+        </li>
         {screens.map((s) => (
           <li key={s.file} className={s.phone ? 'phone' : undefined}>
             <picture>

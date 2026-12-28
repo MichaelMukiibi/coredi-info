@@ -541,6 +541,27 @@ dl.frame {
   border: 6px solid #10211c;
   border-radius: 24px;
 }
+/* The first slide: a class report with the phone app over its right edge. */
+.reel .pair {
+  width: min(calc(var(--shot) * 1.78), calc(100vw - 40px - 2 * var(--gutter)));
+}
+.pair div {
+  position: relative;
+  height: var(--shot);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pair img:first-child {
+  width: calc(var(--shot) * 1600 / 1103);
+}
+.pair img:last-child {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--shot) * 600 / 1298);
+  border: 6px solid #10211c;
+  border-radius: 24px;
+}
 .reel p {
   margin-top: 16px;
   font-size: 16px;
@@ -730,6 +751,16 @@ dl.frame {
   }
   .screens {
     --shot: 380px;
+  }
+  .reel .pair {
+    width: calc(100vw - 70px);
+  }
+  .pair img:first-child {
+    width: 100%;
+  }
+  .pair img:last-child {
+    top: 84px;
+    right: 12px;
   }
   .reel {
     gap: 18px;
