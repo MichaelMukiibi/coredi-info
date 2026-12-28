@@ -1,6 +1,6 @@
-import { ArrowRight, BookOpen, Check } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Mail } from 'lucide-react';
 import { RecordBook } from './RecordBook';
-import { appUrl, businessContact } from './site';
+import { appUrl, businessEmail } from './site';
 
 const education = [
   [
@@ -302,13 +302,9 @@ function Business() {
             could answer.
           </p>
         </div>
-        {businessContact ? (
-          <a className="btn solid" href={businessContact.href}>
-            {businessContact.label} <ArrowRight size={18} aria-hidden />
-          </a>
-        ) : (
-          <p className="gap">Contact goes here: WhatsApp, email or a form</p>
-        )}
+        <a className="btn solid" href={`mailto:${businessEmail}?subject=COREdi%20Business`}>
+          <Mail size={18} aria-hidden /> {businessEmail}
+        </a>
       </div>
     </section>
   );

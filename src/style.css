@@ -590,15 +590,11 @@ dl.frame {
 .contact p {
   max-width: 34em;
 }
+.contact .btn {
+  flex: none;
+}
 .contact div p {
   margin-top: 8px;
-}
-.gap {
-  flex: none;
-  padding: 16px 22px;
-  border: 2px dashed #14231f;
-  border-radius: 10px;
-  font-weight: 650;
 }
 
 .foot {

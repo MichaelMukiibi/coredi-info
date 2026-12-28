@@ -4,11 +4,6 @@ The public page that explains what COREdi does: COREdi Education, which works to
 
 It uses React, Vite and TypeScript, and Cloudflare Workers serves the built files. There is no Worker script, database or secret. The build writes the full text into the HTML, so search engines and slow phones get it without waiting for JavaScript.
 
-## Before launch
-
-- **Set the contact for business enquiries** in `src/site.ts`. Until then the page shows a dashed box that says "Contact goes here".
-- Confirm the name "COREdi Business".
-
 ## Run it
 
 Needs Node.js 22 or newer and pnpm 11.
@@ -28,13 +23,13 @@ To deploy on every push, connect this repository to a Worker named `coredi-info`
 
 ## Change it
 
-| What                                  | Where                                                                             |
-| ------------------------------------- | --------------------------------------------------------------------------------- |
-| Link to the app, business contact     | `src/site.ts`                                                                     |
-| All wording                           | `src/App.tsx`                                                                     |
-| The harvest book and its questions    | `src/RecordBook.tsx`. The answers are typed by hand from the rows, so change both |
-| Colours, fonts and layout             | `src/style.css`                                                                   |
-| Title and link preview text           | `index.html`                                                                      |
-| Product screens, which show demo data | `public/img/`                                                                     |
+| What                                          | Where                                                                             |
+| --------------------------------------------- | --------------------------------------------------------------------------------- |
+| Link to the app, email for business enquiries | `src/site.ts`                                                                     |
+| All wording                                   | `src/App.tsx`                                                                     |
+| The harvest book and its questions            | `src/RecordBook.tsx`. The answers are typed by hand from the rows, so change both |
+| Colours, fonts and layout                     | `src/style.css`                                                                   |
+| Title and link preview text                   | `index.html`                                                                      |
+| Product screens, which show demo data         | `public/img/`                                                                     |
 
 Say only what is true today: Business is not built yet, so describe it as a pilot, and don't name a customer without their permission.
