@@ -1,0 +1,9 @@
+{
+  "name": "coredi-info",
+  "compatibility_date": "2025-11-18",
+  // The page is static, so there is no Worker script. Cloudflare serves the built files.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}
