@@ -30,6 +30,6 @@ To deploy on every push, connect this repository to a Worker named `coredi-info`
 | The harvest book and its questions            | `src/RecordBook.tsx`. The answers are typed by hand from the rows, so change both |
 | Colours, fonts and layout                     | `src/style.css`                                                                   |
 | Title and link preview text                   | `index.html`                                                                      |
-| Product screens, which show demo data         | `public/img/`                                                                     |
+| Screens in the Education carousel             | `src/Screens.tsx`, with the pictures in `public/img/`. Use demo data only         |
 
 Say only what is true today: Business is not built yet, so describe it as a pilot, and don't name a customer without their permission.

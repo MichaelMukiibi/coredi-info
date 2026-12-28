@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, Check, Mail } from 'lucide-react';
 import { RecordBook } from './RecordBook';
+import { Screens } from './Screens';
 import { appUrl, businessEmail } from './site';
 
 const education = [
@@ -229,24 +230,7 @@ function Education() {
           each class and learner is really doing.
         </p>
       </div>
-      <div className="screens">
-        <img
-          className="wide"
-          src="/img/class-report.webp"
-          width="1400"
-          height="965"
-          loading="lazy"
-          alt="A class report for an end of term biology paper: a 68% class average, the spread of scores, and the question and topic with the lowest marks."
-        />
-        <img
-          className="phone"
-          src="/img/teacher-review.webp"
-          width="600"
-          height="1298"
-          loading="lazy"
-          alt="The phone app showing a photographed answer sheet, a suggested mark of 8 out of 10, and a space for the teacher's own mark."
-        />
-      </div>
+      <Screens />
       <p className="note">Screens from the COREdi website and phone app, with demo data.</p>
       <ul className="abilities">
         {education.map(([title, text]) => (

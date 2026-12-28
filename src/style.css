@@ -491,29 +491,84 @@ dl.frame {
   font-weight: 650;
 }
 .screens {
-  position: relative;
+  --gutter: clamp(20px, 4vw, 52px);
+  /* The height of a picture. A desktop screen must stay narrower than the carousel. */
+  --shot: min(540px, calc((100vw - 40px - 2 * var(--gutter)) * 1103 / 1600));
   margin-top: 48px;
-  padding: clamp(20px, 4vw, 52px) 0 0 clamp(20px, 4vw, 52px);
+  padding-block: var(--gutter) 24px;
   border-radius: 18px;
   overflow: hidden;
   background: #245d4e;
+  color: #fff;
 }
-.screens img {
+.reel {
+  --focus: var(--marker);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter) 0;
+  scrollbar-width: none;
+}
+.reel::-webkit-scrollbar {
+  display: none;
+}
+.reel:focus-visible {
+  outline: 3px solid var(--marker);
+  outline-offset: -6px;
+  border-radius: 12px;
+}
+.reel li {
+  flex: none;
+  width: calc(var(--shot) * 1600 / 1103);
+  scroll-snap-align: start;
+}
+.reel .phone {
+  width: calc(var(--shot) * 600 / 1298);
+}
+.reel img {
   display: block;
-  height: auto;
+  width: 100%;
+  height: var(--shot);
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: 0 0;
 }
-.screens .wide {
-  width: 76%;
-  border-radius: 10px 10px 0 0;
+.reel .phone img {
+  border: 6px solid #10211c;
+  border-radius: 24px;
 }
-.screens .phone {
-  position: absolute;
-  top: clamp(20px, 4vw, 52px);
-  right: clamp(20px, 4vw, 52px);
-  width: 27%;
-  border: 7px solid #10211c;
-  border-radius: 26px;
-  box-shadow: 0 20px 40px -10px #04140f;
+.reel p {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.turn {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-inline: var(--gutter);
+}
+.turn button {
+  --focus: var(--marker);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--mint);
+  color: #00382a;
+  cursor: pointer;
+}
+.turn button:disabled {
+  background: #ffffff1f;
+  color: #ffffff80;
+  cursor: default;
 }
 .education > .note {
   margin-top: 14px;
@@ -674,16 +729,17 @@ dl.frame {
     padding: 16px 12px;
   }
   .screens {
-    padding: 20px 20px 0;
+    --shot: 380px;
   }
-  .screens .wide {
-    width: 100%;
-    border-radius: 8px;
+  .reel {
+    gap: 18px;
   }
-  .screens .phone {
-    position: static;
-    width: 74%;
-    margin: 20px auto -90px;
+  /* A whole desktop screen would be too small to read, so phones show one side of it. */
+  .reel li {
+    width: calc(100vw - 70px);
+  }
+  .reel .from-right {
+    object-position: 100% 0;
   }
   .contact {
     flex-direction: column;
