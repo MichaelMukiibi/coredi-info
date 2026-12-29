@@ -17,9 +17,9 @@ pnpm worker:dev   # serve dist/ the way Cloudflare does
 
 ## Deploy it
 
-From your computer: `pnpm build`, then `pnpm worker:deploy`.
+From your computer: `pnpm worker:deploy`. It builds the page first.
 
-To deploy on every push, connect this repository to a Worker named `coredi-info` in the Cloudflare dashboard, with build command `pnpm build` and deploy command `npx wrangler deploy`. Add your own domain in the Worker's settings.
+To deploy on every push, connect this repository to a Worker named `coredi-info` in the Cloudflare dashboard, with deploy command `npx wrangler deploy`. The build command can stay empty, because every deploy builds the page. Add your own domain in the Worker's settings.
 
 ## Change it
 
