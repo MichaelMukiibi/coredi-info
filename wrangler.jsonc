@@ -1,6 +1,8 @@
 {
   "name": "coredi-info",
   "compatibility_date": "2025-11-18",
+  // Every deploy builds the page first, so it also works where no build command is set.
+  "build": { "command": "pnpm build" },
   // The page is static, so there is no Worker script. Cloudflare serves the built files.
   "assets": {
     "directory": "./dist",

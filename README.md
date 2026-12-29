@@ -1,6 +1,6 @@
 # COREdi landing page
 
-The public page that explains what COREdi does: COREdi Education, which works today, and COREdi Business, which is at the early pilot stage. The Education app itself lives in [coredi-app](https://github.com/MichaelMukiibi/coredi-app).
+The public page that explains what COREdi does: COREdi Education, which works today, and COREdi Business, whose first version is built and looking for its first pilots. The Education app itself lives in [coredi-app](https://github.com/MichaelMukiibi/coredi-app).
 
 It uses React, Vite and TypeScript, and Cloudflare Workers serves the built files. There is no Worker script, database or secret. The build writes the full text into the HTML, so search engines and slow phones get it without waiting for JavaScript.
 
@@ -17,9 +17,9 @@ pnpm worker:dev   # serve dist/ the way Cloudflare does
 
 ## Deploy it
 
-From your computer: `pnpm build`, then `pnpm worker:deploy`.
+From your computer: `pnpm worker:deploy`. It builds the page first.
 
-To deploy on every push, connect this repository to a Worker named `coredi-info` in the Cloudflare dashboard, with build command `pnpm build` and deploy command `npx wrangler deploy`. Add your own domain in the Worker's settings.
+To deploy on every push, connect this repository to a Worker named `coredi-info` in the Cloudflare dashboard, with deploy command `npx wrangler deploy`. The build command can stay empty, because every deploy builds the page. Add your own domain in the Worker's settings.
 
 ## Change it
 
@@ -30,6 +30,6 @@ To deploy on every push, connect this repository to a Worker named `coredi-info`
 | The harvest book and its questions            | `src/RecordBook.tsx`. The answers are typed by hand from the rows, so change both |
 | Colours, fonts and layout                     | `src/style.css`                                                                   |
 | Title and link preview text                   | `index.html`                                                                      |
-| Screens in the Education carousel             | `src/Screens.tsx`, with the pictures in `public/img/`. Use demo data only         |
+| Screens in the two carousels                  | `src/reels.ts`, with the pictures in `public/img/`. Use made-up records only      |
 
-Say only what is true today: Business is not built yet, so describe it as a pilot, and don't name a customer without their permission.
+Say only what is true today. COREdi Business has a first version, but it has not been tested on real handwriting and no business uses it yet, so describe it as a pilot. Don't name a customer without their permission, and never say which AI model is used.

@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Check, Mail } from 'lucide-react';
 import { RecordBook } from './RecordBook';
 import { Screens } from './Screens';
+import { businessReel, educationReel } from './reels';
 import { appUrl, businessEmail } from './site';
 
 const education = [
@@ -81,8 +82,8 @@ function Hero() {
         <h1>Your records already know the answers. COREdi reads them.</h1>
         <p>
           COREdi turns handwritten pages into records you can search and learn from, so nobody has
-          to type them in. It marks exam scripts for schools today. Businesses with years of paper
-          are next.
+          to type them in. It marks exam scripts for schools today, and we are starting pilots with
+          businesses that have years of paper.
         </p>
         <div className="actions">
           <a className="btn bright" href={appUrl}>
@@ -166,8 +167,8 @@ function How() {
       <div className="lead">
         <h2>From a page to an answer</h2>
         <p>
-          This is how COREdi Education handles an exam script today, and how our business pilots
-          will handle a sales book. This made-up line is from a repair shop.
+          Both products work this way, whether the page is an exam script or a sales book. This
+          made-up line is from a repair shop.
         </p>
       </div>
       <ol className="steps">
@@ -230,7 +231,7 @@ function Education() {
           each class and learner is really doing.
         </p>
       </div>
-      <Screens />
+      <Screens {...educationReel} />
       <p className="note">Screens from the COREdi website and phone app, with demo data.</p>
       <ul className="abilities">
         {education.map(([title, text]) => (
@@ -254,11 +255,15 @@ function Business() {
         <p className="status">Early pilots</p>
         <h2>COREdi Business</h2>
         <p>
-          For businesses whose history is on paper. We are still building this one, and we want to
-          build it around real records. A pilot starts with the books you already have, before
-          anyone is asked to change how they work.
+          For businesses whose history is in books, receipts and scattered Excel sheets. The first
+          version is built, and now we want to try it on real handwriting. A pilot starts with the
+          books you already have, before anyone is asked to change how they work.
         </p>
       </div>
+      <Screens {...businessReel} />
+      <p className="note">
+        Screens from the first version of COREdi Business, with made-up records.
+      </p>
       <div className="examples">
         {businesses.map((b) => (
           <article key={b.name}>
