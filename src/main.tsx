@@ -4,14 +4,10 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource/kalam/400.css';
 import './style.css';
-import { App } from './App';
+import { pageAt } from './pages';
 
 const root = document.getElementById('root')!;
-const app = (
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+const app = <StrictMode>{pageAt(location.pathname).view}</StrictMode>;
 // The built page already holds the HTML. In development the root is empty.
 if (root.firstElementChild) hydrateRoot(root, app);
 else createRoot(root).render(app);

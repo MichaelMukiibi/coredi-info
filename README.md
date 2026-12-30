@@ -26,6 +26,8 @@ To deploy on every push, connect this repository to a Worker named `coredi-info`
 | What                                          | Where                                                                             |
 | --------------------------------------------- | --------------------------------------------------------------------------------- |
 | Link to the app, email for business enquiries | `src/site.ts`                                                                     |
+| Privacy Policy and Terms of Use               | `src/legal.tsx`. Change `legalUpdated` in `src/site.ts` too                       |
+| Company name and copyright years              | `src/site.ts`                                                                     |
 | All wording                                   | `src/App.tsx`                                                                     |
 | The harvest book and its questions            | `src/RecordBook.tsx`. The answers are typed by hand from the rows, so change both |
 | Colours, fonts and layout                     | `src/style.css`                                                                   |
@@ -33,3 +35,5 @@ To deploy on every push, connect this repository to a Worker named `coredi-info`
 | Screens in the two carousels                  | `src/reels.ts`, with the pictures in `public/img/`. Use made-up records only      |
 
 Say only what is true today. COREdi Business has a first version, but it has not been tested on real handwriting and no business uses it yet, so describe it as a pilot. Don't name a customer without their permission, and never say which AI model is used.
+
+The Privacy Policy describes what the apps really do. Update it when an app starts to collect something new, keeps it somewhere else or sends it to another kind of company.
