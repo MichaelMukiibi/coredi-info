@@ -83,8 +83,8 @@ function Hero() {
         <h1>Your records already know the answers. COREdi reads them.</h1>
         <p>
           COREdi turns handwritten pages into records you can search and learn from, so nobody has
-          to type them in. It marks exam scripts for schools today, and we are starting pilots with
-          businesses that have years of paper.
+          to type them in. Schools can scan exam scripts today, check the suggested marks and see
+          what to teach next.
         </p>
         <div className="actions">
           <a className="btn bright" href={appUrl}>
@@ -95,7 +95,25 @@ function Hero() {
           </a>
         </div>
       </div>
-      <RecordBook />
+      <figure className="work">
+        <img
+          src="/img/class-report.webp"
+          width="1600"
+          height="1103"
+          fetchPriority="high"
+          alt="A class report in COREdi Education, with a 68% average, the spread of scores, and the lowest question and topic."
+        />
+        <img
+          src="/img/scan-page.webp"
+          width="600"
+          height="1298"
+          fetchPriority="high"
+          alt="The phone app outlining the four edges of a handwritten answer sheet."
+        />
+        <figcaption className="note">
+          COREdi Education: from a handwritten script to a class report. The records are made up.
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -261,6 +279,7 @@ function Business() {
           books you already have, before anyone is asked to change how they work.
         </p>
       </div>
+      <RecordBook />
       <Screens {...businessReel} />
       <p className="note">
         Screens from the first version of COREdi Business, with made-up records.
@@ -322,6 +341,35 @@ export function Layout({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+export const NotFound = () => (
+  <section className="lost band">
+    <div className="pitch">
+      <h1>We can’t find that page</h1>
+      <p>The address may have a typing mistake, or the page may have moved.</p>
+      <div className="actions">
+        <a className="btn bright" href="/">
+          Go to the home page
+        </a>
+        <a className="btn line" href={appUrl}>
+          Open COREdi Education
+        </a>
+      </div>
+      <p>
+        Did a link bring you here? Tell us at{' '}
+        <a href={`mailto:${businessEmail}?subject=Broken%20link`}>{businessEmail}</a>.
+      </p>
+    </div>
+    <div className="sheet" aria-hidden>
+      <p className="asks-for">1. Where is the page you asked for?</p>
+      <p>It was here,</p>
+      <p>I am almost sure.</p>
+      <p className="crossed">Next to the harvest book?</p>
+      <p>&nbsp;</p>
+      <span className="score">0/1</span>
+    </div>
+  </section>
+);
 
 export function App() {
   return (
