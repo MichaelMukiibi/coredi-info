@@ -207,6 +207,82 @@ section.hero {
   margin-top: 32px;
 }
 
+/* A website screen with a phone in front of it */
+.work {
+  position: relative;
+  margin: 0;
+  padding-bottom: 9%;
+}
+.work img {
+  display: block;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 26px 40px -18px #04140f;
+}
+.work img:first-child {
+  width: 94%;
+}
+.work img:nth-child(2) {
+  position: absolute;
+  top: 17%;
+  right: 0;
+  width: 29%;
+  border: 5px solid #10211c;
+  border-radius: 22px;
+}
+.work figcaption {
+  width: 66%;
+  margin-top: 16px;
+}
+
+/* The page for addresses that don't exist */
+#top:has(.lost) {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+}
+section.lost {
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+  background: var(--green);
+  color: #fff;
+  --focus: var(--marker);
+}
+.lost .sheet {
+  position: relative;
+  padding: 44px 24px 56px 64px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 47px, #e3b9bc 47px 48.5px, transparent 48.5px),
+    repeating-linear-gradient(transparent 0 43px, #b9cbe6 43px 44px), var(--paper);
+  box-shadow: 0 26px 40px -18px #04140f;
+  color: var(--pen);
+  font: 23px/44px var(--hand);
+  transform: rotate(1.5deg);
+}
+.sheet .asks-for {
+  color: #14231f;
+  font: 600 17px/44px var(--title);
+}
+.sheet .crossed {
+  text-decoration: line-through 2px;
+}
+.sheet .score {
+  position: absolute;
+  right: 28px;
+  bottom: 26px;
+  padding: 0 16px;
+  border: 3px solid #b3262f;
+  border-radius: 50%;
+  color: #b3262f;
+  font-size: 34px;
+  line-height: 62px;
+  transform: rotate(-8deg);
+}
+
 /* The record book */
 .book {
   padding: 10px 12px 14px;
@@ -258,9 +334,7 @@ section.hero {
 }
 .asked {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
-  margin-top: 18px;
 }
 .questions {
   display: grid;
@@ -271,8 +345,8 @@ section.hero {
   padding: 8px 14px;
   border: 0;
   border-radius: 8px;
-  background: #ffffff14;
-  color: #fff;
+  background: #ffffff8c;
+  color: #14231f;
   font: inherit;
   font-size: 15px;
   line-height: 1.3;
@@ -280,11 +354,11 @@ section.hero {
   cursor: pointer;
 }
 .questions button:hover {
-  background: #ffffff29;
+  background: #fff;
 }
 .questions button[aria-pressed='true'] {
-  background: var(--marker);
-  color: #14231f;
+  background: var(--green);
+  color: #fff;
   font-weight: 600;
 }
 .answer {
@@ -307,8 +381,15 @@ section.hero {
   color: #4d5d57;
   font-size: 14px;
 }
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px clamp(24px, 4vw, 56px);
+  margin-top: 40px;
+}
 .demo .note {
-  margin-top: 12px;
+  grid-column: 1 / -1;
 }
 
 /* Scattered papers */
@@ -731,7 +812,9 @@ dl.frame {
 }
 
 @media (max-width: 960px) {
-  section.hero {
+  section.hero,
+  section.lost,
+  .demo {
     grid-template-columns: minmax(0, 1fr);
   }
   .steps,
@@ -769,7 +852,6 @@ dl.frame {
   .leaf :is(th, td):last-child {
     padding-right: 14px;
   }
-  .asked,
   .steps,
   .abilities,
   .examples {
