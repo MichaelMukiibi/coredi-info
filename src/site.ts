@@ -1,4 +1,4 @@
-export const appUrl = 'https://coredi-edu.michaelmukiibi.tech';
+export const appUrl = 'https://edu.trycoredi.tech';
 
 /** Where business enquiries go. */
 export const businessEmail = 'helpdesk@trycoredi.tech';
