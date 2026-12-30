@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import { ArrowRight, BookOpen, Check, Mail } from 'lucide-react';
 import { RecordBook } from './RecordBook';
 import { Screens } from './Screens';
 import { businessReel, educationReel } from './reels';
-import { appUrl, businessEmail } from './site';
+import { appUrl, businessEmail, company, copyrightYears } from './site';
 
 const education = [
   [
@@ -60,13 +61,13 @@ function Logo() {
 function Header() {
   return (
     <header className="top band">
-      <a href="#top" aria-label="COREdi, back to the top">
+      <a href="/#top" aria-label="COREdi, back to the top">
         <Logo />
       </a>
       <nav aria-label="Main">
-        <a href="#how">How it works</a>
-        <a href="#education">Education</a>
-        <a href="#business">Business</a>
+        <a href="/#how">How it works</a>
+        <a href="/#education">Education</a>
+        <a href="/#business">Business</a>
       </nav>
       <a className="sign-in" href={appUrl}>
         Sign in
@@ -299,25 +300,37 @@ function Business() {
   );
 }
 
-export function App() {
+/** The header and footer around every page. */
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <div id="top">
       <Header />
-      <main>
-        <Hero />
-        <Problem />
-        <How />
-        <Education />
-        <Business />
-      </main>
+      <main>{children}</main>
       <footer className="foot band">
         <Logo />
         <p>Paper records, read and put to use.</p>
         <nav aria-label="Footer">
           <a href={appUrl}>COREdi Education</a>
-          <a href="#business">COREdi Business</a>
+          <a href="/#business">COREdi Business</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Use</a>
         </nav>
+        <small>
+          © {copyrightYears} {company}. All rights reserved.
+        </small>
       </footer>
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <Layout>
+      <Hero />
+      <Problem />
+      <How />
+      <Education />
+      <Business />
+    </Layout>
   );
 }

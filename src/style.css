@@ -692,6 +692,43 @@ dl.frame {
 .foot nav a {
   padding-block: 8px;
 }
+.foot small {
+  flex-basis: 100%;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Privacy Policy and Terms of Use */
+.policy {
+  padding-block: clamp(40px, 6vw, 80px);
+}
+.policy > * {
+  max-width: 42em;
+}
+.policy h1 {
+  font-size: clamp(36px, 5vw, 52px);
+}
+.policy h2 {
+  margin-top: 40px;
+  font-size: 26px;
+}
+.policy h3 {
+  margin-top: 20px;
+  font-size: 19px;
+}
+.policy p,
+.policy ul {
+  margin-top: 12px;
+}
+.policy ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+.policy li + li {
+  margin-top: 8px;
+}
 
 @media (max-width: 960px) {
   section.hero {
