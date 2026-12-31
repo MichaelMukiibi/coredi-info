@@ -43,6 +43,10 @@ export const Privacy = () => (
         teachers’ feedback and results.
       </li>
       <li>A history of who changed or approved marks.</li>
+      <li>
+        Use of COREdi: which screens are opened, what is pressed, and whether it worked. “How we
+        measure use” below explains this.
+      </li>
     </ul>
     <h3>COREdi Business pilots</h3>
     <ul>
@@ -66,6 +70,7 @@ export const Privacy = () => (
       <li>To read pages, suggest marks, prepare results and answer questions about records.</li>
       <li>To sign people in and show each person only what their role allows.</li>
       <li>To keep COREdi secure, fix problems and reply to you.</li>
+      <li>To see which parts of COREdi Education are used, and which are confusing or broken.</li>
     </ul>
     <p>
       We do this because the school or business has asked us to, because you have agreed, or because
@@ -78,7 +83,8 @@ export const Privacy = () => (
     <p>
       Many learners are under 18. Before adding a child’s records, the school or study network must
       have the consent of a parent or guardian, or another basis that the law allows. A parent or
-      guardian can ask to see a child’s records, or to have them corrected or deleted.
+      guardian can ask to see a child’s records, or to have them corrected or deleted. The school
+      should also tell them that we measure use of the website.
     </p>
 
     <h2>Suggested marks</h2>
@@ -86,6 +92,45 @@ export const Privacy = () => (
       Software reads the handwriting and suggests marks. A teacher checks each script and approves
       the marks before results are published. If you think a mark is wrong, ask the school to look
       at the script again.
+    </p>
+
+    <h2>How we measure use</h2>
+    <p>
+      We record how COREdi Education is used, with the help of a company called PostHog. On the
+      website this starts at the sign-in page and covers everyone, including learners and guardians.
+      The records show the screens opened, the buttons pressed, the forms changed or sent, whether
+      an action worked, and the type of device and browser.
+    </p>
+    <p>
+      They leave out names, email addresses, phone numbers, learner codes, answers, marks, file
+      names and anything you type. We do not record a video of your screen.
+    </p>
+    <ul>
+      <li>
+        Before you sign in: the records carry a random number that belongs to one browser tab.
+      </li>
+      <li>
+        Learners and guardians: the records also carry their role and a code for their workspace,
+        but no code for the person. We don’t build a profile of them, but in a very small workspace
+        the records could still point to one person.
+      </li>
+      <li>
+        Teachers, administrators and coordinators: the records also carry a code that stands for the
+        person. The code does not show who they are, but we can link it to their account.
+      </li>
+      <li>
+        Our own server also records when teachers, administrators and coordinators sign in, are
+        active on a day, add a question paper, publish an assessment or send a batch of scripts, on
+        the website or in the phone app.
+      </li>
+      <li>
+        Your browser connects to PostHog directly, so PostHog receives your internet address. We ask
+        it not to keep the address or use it to work out where you are.
+      </li>
+    </ul>
+    <p>
+      There is no setting to turn this off. If you have a question or an objection, write to{' '}
+      <Mail />, and we will answer you.
     </p>
 
     <h2>Who else sees it</h2>
@@ -99,6 +144,7 @@ export const Privacy = () => (
         They receive only what their part of the work needs. For reading, that includes images of
         the pages.
       </li>
+      <li>PostHog, which stores the records of use described above.</li>
       <li>Authorities, where the law requires it.</li>
     </ul>
     <p>
@@ -126,7 +172,8 @@ export const Privacy = () => (
     <h2>Cookies and storage on your device</h2>
     <p>
       COREdi Education uses one cookie to keep you signed in, for up to 24 hours. Your browser also
-      remembers display choices, such as the theme. We use no advertising cookies.
+      remembers display choices, such as the theme. To measure use, it also keeps a number for each
+      tab, which normally goes when you close the tab. We use no advertising cookies.
     </p>
 
     <h2>Your rights</h2>

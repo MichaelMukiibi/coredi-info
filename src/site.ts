@@ -8,4 +8,4 @@ export const company = 'Kkula Technologies';
 export const copyrightYears = '2026–2027';
 
 /** Change this whenever the wording in src/legal.tsx changes. */
-export const legalUpdated = '31 December 2026';
+export const legalUpdated = '1 January 2027';
