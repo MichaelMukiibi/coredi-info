@@ -102,22 +102,26 @@ export const Privacy = () => (
       an action worked, and the type of device and browser.
     </p>
     <p>
-      They leave out names, email addresses, phone numbers, learner codes, answers, marks and
-      anything you type. We do not record a video of your screen.
+      They leave out names, email addresses, phone numbers, learner codes, answers, marks, file
+      names and anything you type. We do not record a video of your screen.
     </p>
     <ul>
       <li>
-        School staff and coordinators: the records carry their account number, role and workspace,
-        so we can link them to a person’s account.
+        Before you sign in: the records carry a random number that belongs to one browser tab.
       </li>
       <li>
-        Learners and guardians: the records carry their role, their workspace and a number that
-        belongs to one browser tab. We don’t build a profile of them, but in a very small workspace
+        Learners and guardians: the records also carry their role and a code for their workspace,
+        but no code for the person. We don’t build a profile of them, but in a very small workspace
         the records could still point to one person.
       </li>
       <li>
-        Our own server may also record when staff sign in, are active, upload papers or scripts, or
-        make reports, on the website or in the phone app.
+        Teachers, administrators and coordinators: the records also carry a code that stands for the
+        person. The code does not show who they are, but we can link it to their account.
+      </li>
+      <li>
+        Our own server also records when teachers, administrators and coordinators sign in, are
+        active on a day, add a question paper, publish an assessment or send a batch of scripts, on
+        the website or in the phone app.
       </li>
       <li>
         Your browser connects to PostHog directly, so PostHog receives your internet address. We ask
@@ -125,7 +129,8 @@ export const Privacy = () => (
       </li>
     </ul>
     <p>
-      If you object to this, write to <Mail />.
+      There is no setting to turn this off. If you have a question or an objection, write to{' '}
+      <Mail />, and we will answer you.
     </p>
 
     <h2>Who else sees it</h2>
