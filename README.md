@@ -27,6 +27,7 @@ To deploy on every push, connect this repository to a Worker named `coredi-info`
 | --------------------------------------------- | --------------------------------------------------------------------------------- |
 | Link to the app, email for business enquiries | `src/site.ts`                                                                     |
 | Privacy Policy and Terms of Use               | `src/legal.tsx`. Change `legalUpdated` in `src/site.ts` too                       |
+| Scanners and plans                            | `src/Scanner.tsx`. Prices, costs and customers stay off the site                  |
 | Page for addresses that don't exist           | `NotFound` in `src/App.tsx`                                                       |
 | Short addresses, such as /login               | `public/_redirects`                                                               |
 | Company name and copyright years              | `src/site.ts`                                                                     |

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, BookOpen, Check, Mail } from 'lucide-react';
 import { RecordBook } from './RecordBook';
+import { Scanner } from './Scanner';
 import { Screens } from './Screens';
 import { businessReel, educationReel } from './reels';
 import { appUrl, businessEmail, company, copyrightYears } from './site';
@@ -67,6 +68,7 @@ function Header() {
       <nav aria-label="Main">
         <a href="/#how">How it works</a>
         <a href="/#education">Education</a>
+        <a href="/#plans">Plans</a>
         <a href="/#business">Business</a>
       </nav>
       <a className="sign-in" href={appUrl}>
@@ -243,7 +245,7 @@ function Education() {
   return (
     <section className="education band" id="education">
       <div className="lead">
-        <p className="status">Working today</p>
+        <p className="status">Website and phone app working today</p>
         <h2>COREdi Education</h2>
         <p>
           For schools and home study groups. Mark a pile of handwritten scripts faster, then see how
@@ -263,6 +265,7 @@ function Education() {
       <a className="btn solid" href={appUrl}>
         Try COREdi Education <ArrowRight size={18} aria-hidden />
       </a>
+      <Scanner />
     </section>
   );
 }
